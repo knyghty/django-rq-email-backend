@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
@@ -17,7 +17,6 @@ classifiers = [
     "Framework :: Django :: 5.2",
     "Framework :: Django :: 6.0",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: BSD License",
     "Operating System :: OS Independent",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3 :: Only",
@@ -32,7 +31,8 @@ classifiers = [
 ]
 dependencies = ["django", "django-rq", "rq"]
 description = "Provides Django email integration for RQ (Redis Queue)"
-license = { "file" = "LICENSE" }
+license = "BSD-3-Clause"
+license-files = ["AUTHORS.rst", "LICENSE"]
 name = "django-rq-email-backend"
 readme = "README.rst"
 requires-python = ">=3.10"
@@ -42,59 +42,66 @@ version = "2.1.0"
 Homepage = "https://github.com/knyghty/django-rq-email-backend"
 Repository = "https://github.com/knyghty/django-rq-email-backend"
 
+[dependency-groups]
+dev = ["coverage[toml]", "prek", "pytest", "pytest-django", "ty"]
+
 [tool.coverage.run]
 branch = true
-source = ["."]
+relative_files = true
+source = ["django_rq_email_backend"]
 
 [tool.hatch.build.targets.sdist]
-exclude = ["/tests", "requirements.txt", "runtests.py"]
+only-include = ["django_rq_email_backend"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["django_rq_email_backend"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "tests.settings"
+testpaths = ["tests"]
 
 [tool.ruff]
 target-version = "py310"
 
 [tool.ruff.lint]
-ignore = ["ISC001", "S105"]
 select = [
-    "ASYNC",
+    "A",
+    "ANN",
     "B",
     "BLE",
     "C4",
-    "C90",
     "DJ",
+    "DTZ",
     "E",
+    "EM",
     "ERA",
-    "EXE",
     "F",
-    "FA",
     "FLY",
+    "FURB",
     "G",
     "I",
-    "INP",
-    "INT",
     "ISC",
+    "LOG",
     "N",
     "PERF",
-    "PGH",
     "PIE",
+    "PL",
+    "PT",
     "PTH",
-    "PYI",
     "RET",
-    "RSE",
     "RUF",
     "S",
     "SIM",
-    "SLOT",
-    "T10",
     "T20",
-    "TCH",
+    "TC",
     "TRY",
     "UP",
     "W",
-    "YTT",
 ]
+ignore = ["RUF012"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["PT009", "S101", "S105", "S106", "S107"]
 
 [tool.ruff.lint.isort]
 force-single-line = true

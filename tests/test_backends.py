@@ -14,12 +14,12 @@ class EmailBrokenError(Exception):
 
 
 class MockEmailConnection:
-    def send_messages(self, email_messages, **kwargs):
+    def send_messages(self, email_messages: object, **kwargs: object) -> None:
         raise EmailBrokenError
 
 
 class TestEmailBackend(unittest.TestCase):
-    def setUp(self):
+    def setUp(self) -> None:
         self.backend = RQEmailBackend()
         self.message = mail.EmailMessage(
             subject="Subject",
@@ -28,7 +28,7 @@ class TestEmailBackend(unittest.TestCase):
             to=["bar@example.com"],
         )
 
-    def test_send_email(self):
+    def test_send_email(self) -> None:
         output = io.StringIO()
         with (
             contextlib.redirect_stdout(output),
@@ -46,7 +46,9 @@ class TestEmailBackend(unittest.TestCase):
         self.assertEqual(log_record.__dict__.get("subject"), "Subject")
 
     @unittest.mock.patch("django_rq_email_backend.tasks.get_connection")
-    def test_send_email_with_exception_logs(self, mock_get_connection):
+    def test_send_email_with_exception_logs(
+        self, mock_get_connection: unittest.mock.MagicMock
+    ) -> None:
         mock_get_connection.return_value = MockEmailConnection()
         with self.assertLogs(
             level=logging.WARNING, logger="django_rq_email_backend.tasks"
