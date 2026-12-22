@@ -1,6 +1,0 @@
-# Development requirements.
-build
-coverage
-django
-django-rq
-wheel
