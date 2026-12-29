@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling>=1.27"]
+requires = ["hatchling>=1.27", "hatch-vcs"]
 build-backend = "hatchling.build"
 
 [project]
@@ -31,12 +31,12 @@ classifiers = [
 ]
 dependencies = ["django", "django-rq", "rq"]
 description = "Provides Django email integration for RQ (Redis Queue)"
+dynamic = ["version"]
 license = "BSD-3-Clause"
 license-files = ["AUTHORS.rst", "LICENSE"]
 name = "django-rq-email-backend"
 readme = "README.rst"
 requires-python = ">=3.10"
-version = "2.1.0"
 
 [project.urls]
 Homepage = "https://github.com/knyghty/django-rq-email-backend"
@@ -55,6 +55,9 @@ only-include = ["django_rq_email_backend"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["django_rq_email_backend"]
+
+[tool.hatch.version]
+source = "vcs"
 
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "tests.settings"
